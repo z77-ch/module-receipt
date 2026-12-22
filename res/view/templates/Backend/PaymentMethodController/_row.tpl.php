@@ -24,13 +24,13 @@ $actionBase = $actionBase ?? \Z77\Module\Receipt\Ui\ReceiptLayout::PAYMENT_METHO
 $id         = (int) $row->getId();
 $url        = $actionBase . '/edit?id=' . $id;
 $active     = $row->isActive();
-$state      = $active ? $row->getLabel() . ' öffnen — auf dem Handy wählbar' : $row->getLabel() . ' öffnen — inaktiv, nicht mehr wählbar';
+$state      = $active ? $row->getLabel() . ' öffnen. Auf dem Handy wählbar' : $row->getLabel() . ' öffnen. Inaktiv, nicht mehr wählbar';
 $region     = $definition->region();
 ?>
                 <div class="be-list__item" data-entity="paymentMethod:<?= $id ?>">
                     <div class="be-list__row<?= $active ? '' : ' be-list__row--inactive' ?>">
                         <span class="be-list__cell be-list__cell--switch">
-                            <label class="be-switch be-switch--sm" title="<?= $active ? 'Aktiv — auf dem Handy unter «Bezahlt mit»' : 'Inaktiv — Belege damit behalten sie' ?>">
+                            <label class="be-switch be-switch--sm" title="<?= $active ? 'Aktiv: auf dem Handy unter «Bezahlt mit»' : 'Inaktiv: Belege damit behalten sie' ?>">
                                 <input type="checkbox" class="be-switch__input" aria-label="<?= e('Aktiv: ' . $row->getLabel()) ?>"
                                        data-fetch-toggle="<?= e($actionBase) ?>/toggle-active?id=<?= $id ?>"<?= $active ? ' checked' : '' ?>>
                                 <span class="be-switch__track"><span class="be-switch__thumb"></span></span>
@@ -45,7 +45,7 @@ $region     = $definition->region();
                         <span class="be-list__cell"><span class="be-list__cell--mono"><?= e($row->getCreditAccount()) ?></span> <span class="be-list__cell--muted"><?= e($choices->accountName($row->getCreditAccount())) ?></span></span>
                         <?php endif; ?>
                         <?php if ($definition->shows('position')): ?>
-                        <span class="be-list__cell be-list__cell--num" data-priority="2"><?= $row->getPosition() ?></span>
+                        <span class="be-list__cell be-list__cell--mono" data-priority="2"><?= $row->getPosition() ?></span>
                         <?php endif; ?>
                         <?php if ($definition->shows('usage')): ?>
                         <span class="be-list__cell be-list__cell--num" data-priority="2"><?= (int) $usage ?></span>
